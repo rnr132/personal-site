@@ -603,7 +603,9 @@
   requestAnimationFrame(loop);
 
   // Offline support when served over http(s). Not available from file:// or in sandboxed frames.
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
-  }
+  window.addEventListener('load', () => {
+    try {
+      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+    } catch (err) { /* sandboxed frames refuse service workers; the game still runs */ }
+  });
 })();
