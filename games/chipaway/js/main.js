@@ -579,7 +579,7 @@
   function webglFailed(err) {
     console.error(err);
     $('home').querySelector('.tag').textContent = 'Chipaway needs WebGL to draw its sculptures, and this browser could not start it. Try another browser, or turn on hardware acceleration.';
-    $('btn-play').disabled = true;
+    $('home').querySelector('.home-actions').hidden = true;
   }
 
   // ---------- start ----------
