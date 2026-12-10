@@ -1,0 +1,13 @@
+{
+  "name": "chipaway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline 3D colour-matching cube puzzle that collects nothing.",
+  "type": "commonjs",
+  "scripts": {
+    "validate": "node tools/validate-levels.js",
+    "build-levels": "node tools/build-levels.js",
+    "serve": "node tools/serve.js"
+  },
+  "license": "MIT"
+}
